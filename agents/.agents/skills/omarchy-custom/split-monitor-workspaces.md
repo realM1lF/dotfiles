@@ -1,5 +1,14 @@
 # split-monitor-workspaces – Workspace-Split pro Monitor
 
+> **Ab Omarchy 4.5 abgelöst.** Omarchy bringt Workspaces pro Monitor nativ mit
+> (`default/hypr/monitor-workspaces.lua`, immer aktiv, setzt `o.workspaces`).
+> `bindings.lua` lädt dieses Package seit 2026-11-19 nur noch, wenn
+> `o.workspaces` fehlt – beide gleichzeitig würden sich die Workspaces
+> gegenseitig umnummerieren. Unterschiede nativ: Laptop-Panel hat immer 1–10,
+> Workspaces sind nicht persistent, Blockzuordnung pro Monitor (Make/Model/Serial)
+> in `~/.local/state/omarchy/monitor-workspaces`. Der Clone unter
+> `~/.config/hypr/plugins/` kann nach erfolgreichem Update weg.
+
 ## Quelle
 
 `https://github.com/zjeffer/split-monitor-workspaces`

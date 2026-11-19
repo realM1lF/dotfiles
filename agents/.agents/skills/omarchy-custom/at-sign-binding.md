@@ -43,7 +43,9 @@ Omarchys `SUPER+L` (Toggle workspace layout) aus → rechte Command-Taste = Supe
 
 ## Hinweise
 
-- `SUPER+Q` war vorher unbelegt (nur `SUPER CTRL+Q` = Taschenrechner).
+- `SUPER+Q` war bis Omarchy 4.0.x unbelegt. **Ab 4.5 ist es Default „Close window“**
+  – Hyprland stapelt Bindings, daher steht vor dem Bind ein `hl.unbind("SUPER + Q")`.
+  Ohne das würde Cmd+Q `@` tippen *und* das Fenster schließen.
 - Bindings unterscheiden nicht links/rechts → gilt auch für linke Command-Taste.
 - Gilt in beiden Schalter-Stellungen; im Win-Modus zusätzlich zum nativen AltGr+Q.
 - Kein echtes Tastatur-Remapping: greift nur in Hyprland-Sessions, nicht im

@@ -1,11 +1,23 @@
 -- Personal keybindings.
 -- Loaded after Omarchy defaults (see ~/.config/hypr/hyprland.lua).
 
--- split-monitor-workspaces (Lua package, branch release/0.56.x)
--- Repo lives in ~/.config/hypr/plugins/split-monitor-workspaces (NOT in dotfiles).
+-- Per-monitor workspaces.
+-- Omarchy >= 4.5 ships them natively (default/hypr/monitor-workspaces.lua sets
+-- o.workspaces before this file loads). The two must not run together: both
+-- renumber workspaces on monitor changes and would fight. So the
+-- split-monitor-workspaces package is only a fallback for older Omarchy.
 -- Docs: ~/dotfiles/agents/.agents/skills/omarchy-custom/split-monitor-workspaces.md
-package.path = package.path .. ";./?.lua;./?/init.lua"
-local smw_ok, smw = pcall(require, "plugins.split-monitor-workspaces")
+local smw_ok, smw = false, nil
+if not o.workspaces then
+  -- Lua package, branch release/0.56.x, cloned to
+  -- ~/.config/hypr/plugins/split-monitor-workspaces (NOT in dotfiles).
+  package.path = package.path .. ";./?.lua;./?/init.lua"
+  smw_ok, smw = pcall(require, "plugins.split-monitor-workspaces")
+  if not smw_ok then
+    o.exec_on_start(
+      "notify-send -u critical Hyprland 'split-monitor-workspaces Lua package missing: ~/.config/hypr/plugins/split-monitor-workspaces'")
+  end
+end
 
 if smw_ok then
   smw.setup({
@@ -40,20 +52,16 @@ if smw_ok then
     { description = "Next workspace (this monitor)" })
   hl.bind("SUPER + SHIFT + TAB", smw.cycle_workspaces("prev"),
     { description = "Previous workspace (this monitor)" })
-
-  -- Focus next/previous monitor.
-  -- NOTE: these override Omarchy defaults (SUPER+SHIFT+N was "Editor",
-  -- SUPER+SHIFT+M was "Music") — unbound on purpose.
-  hl.unbind("SUPER + SHIFT + N")
-  hl.unbind("SUPER + SHIFT + M")
-  hl.bind("SUPER + SHIFT + N", hl.dsp.focus({ monitor = "+1" }),
-    { description = "Focus next monitor" })
-  hl.bind("SUPER + SHIFT + M", hl.dsp.focus({ monitor = "-1" }),
-    { description = "Focus previous monitor" })
-else
-  o.exec_on_start(
-    "notify-send -u critical Hyprland 'split-monitor-workspaces Lua package missing: ~/.config/hypr/plugins/split-monitor-workspaces'")
 end
+
+-- Focus next/previous monitor (independent of the workspace implementation).
+-- NOTE: these override Omarchy defaults (SUPER+SHIFT+N was "Editor",
+-- SUPER+SHIFT+M was "Music") — unbound on purpose.
+-- (hl.unbind + o.bind instead of o.rebind: o.rebind only exists from 4.5 on.)
+hl.unbind("SUPER + SHIFT + N")
+hl.unbind("SUPER + SHIFT + M")
+o.bind("SUPER + SHIFT + N", "Focus next monitor", hl.dsp.focus({ monitor = "+1" }))
+o.bind("SUPER + SHIFT + M", "Focus previous monitor", hl.dsp.focus({ monitor = "-1" }))
 
 -- Type @ with Cmd + Q (Keychron K4 in Mac mode has no right Option/AltGr key:
 -- right of the spacebar there is only Command/Super, fn, Control, so AltGr+Q
@@ -68,6 +76,9 @@ local function send_at_once()
     hl.dispatch(hl.dsp.send_key_state({ mods = "MOD5", key = "Q", state = "up" }))
   end, { timeout = 50, type = "oneshot" })
 end
+-- Omarchy 4.5 binds SUPER+Q to "Close window"; binds stack in Hyprland, so
+-- without the unbind Cmd+Q would type @ AND close the window.
+hl.unbind("SUPER + Q")
 hl.bind("SUPER + Q", send_at_once, { description = "Type @" })
 
 -- Monitor layouts: SUPER+F7 = work (3 monitors + laptop), SUPER+F8 = home (laptop + Xiaomi).
