@@ -17,6 +17,7 @@ Jedes Thema hat eine eigene Datei im selben Verzeichnis:
 
 | Datei | Thema |
 |-------|-------|
+| [omarchy-4.5-update.md](./omarchy-4.5-update.md) | **Offen:** Update 4.0.6 → 4.5.0 – erledigte Vorbereitung + Nacharbeiten-Checkliste |
 | [workspace-setup.md](./workspace-setup.md) | Auto-Switch zwischen work- und home-Monitor-Layout (schreibt `monitors.lua`), F7/F8-Bindings |
 | [split-monitor-workspaces.md](./split-monitor-workspaces.md) | Lua-Package für getrennte Workspaces pro Monitor + Workspace-Bindings |
 | [workspaces-widget.md](./workspaces-widget.md) | Bar-Widget `rin.workspaces`: Workspaces pro Monitor + aktives Highlight |
