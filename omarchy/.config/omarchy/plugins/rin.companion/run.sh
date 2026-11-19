@@ -25,4 +25,4 @@ if [[ -z "${ID}" ]]; then
 fi
 
 cd "${DATA}"
-exec agent --workspace "${DATA}" --add-dir "${HOME}" --trust --mode ask --resume "${ID}"
+exec agent --workspace "${DATA}" --add-dir "${HOME}" --trust --mode ask --model composer-2.5 --resume "${ID}"

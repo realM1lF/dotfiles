@@ -24,7 +24,13 @@ Jedes Thema hat eine eigene Datei im selben Verzeichnis:
 | [dotfiles.md](./dotfiles.md) | Stow-Symlinks von `~/.config/` zum `~/dotfiles/`-Repo |
 | [rins-theme.md](./rins-theme.md) | User-Theme `Rins`: 1:1-Fork von Stock-Theme Solitude |
 | [hermes.md](./hermes.md) | Hermes Desktop (Nous): User-Space unter `~/.hermes/`, XDG-Launcher |
+| [omawrite.md](./omawrite.md) | Lokale Omawrite-Version: Markdown-Typografie, Benutzer-Launcher, Build und Rückweg |
 | [rin-companion.md](./rin-companion.md) | Haus-Agent: Bar-Widget `rin.companion`, rules/soul/user/memory, Chat + Float |
+| [rin-meeting-mic.md](./rin-meeting-mic.md) | Meeting Mic: DeepFilterNet-Widget `rin.meeting-mic`, PipeWire virtual mic, `SUPER+SHIFT+V` |
+| [elgato-facecam.md](./elgato-facecam.md) | Elgato Facecam: USB `0fd9:0078`, V4L2 `/dev/video4`+, Troubleshooting (Dock vermeiden) |
+| [window-focus.md](./window-focus.md) | `focus_on_activate = false`: kein automatischer Fokus-Wechsel bei App-Aktivierung |
+| [tolaria.md](./tolaria.md) | Tolaria Wiki/PKM: AppImage unter `~/Applications/`, XDG-Launcher + Icons |
+| [grok-bot.md](./grok-bot.md) | Grok Bot (xAI): AUR-Paket `grok-bot-bin`, Update-Prozess, Pfade |
 
 ## Archiv (`old/`)
 

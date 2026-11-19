@@ -20,7 +20,7 @@ Nicht gesymlinkt (bleiben lokale Omarchy-Dateien): `hyprland.lua`, `input.lua`, 
 
 - **monitors.lua** → wird von `workspace-setup.sh` generiert, siehe [workspace-setup.md](./workspace-setup.md)
 - **autostart.lua** → Auto-Start von `workspace-setup.sh auto`
-- **bindings.lua** → split-monitor-workspaces Setup + Workspace-Bindings + F7/F8 + `SUPER+SHIFT+A` Companion (statt ChatGPT), siehe [split-monitor-workspaces.md](./split-monitor-workspaces.md), [workspace-setup.md](./workspace-setup.md) und [rin-companion.md](./rin-companion.md)
+- **bindings.lua** → split-monitor-workspaces Setup + Workspace-Bindings + F7/F8 + `SUPER+SHIFT+A` Companion (statt ChatGPT) + `SUPER+SHIFT+V` Meeting Mic, siehe [split-monitor-workspaces.md](./split-monitor-workspaces.md), [workspace-setup.md](./workspace-setup.md), [rin-companion.md](./rin-companion.md) und [rin-meeting-mic.md](./rin-meeting-mic.md)
 - **scripts/workspace-setup.sh** → Monitor-Layout-Umschaltung, siehe [workspace-setup.md](./workspace-setup.md)
 
 ## SSH (`~/dotfiles/ssh/`)
@@ -35,8 +35,10 @@ Nicht gesymlinkt (bleiben lokale Omarchy-Dateien): `hyprland.lua`, `input.lua`, 
 |---------|----------------------|
 | `~/.config/omarchy/plugins/rin.workspaces` | `omarchy/.config/omarchy/plugins/rin.workspaces` |
 | `~/.config/omarchy/plugins/rin.companion` | `omarchy/.config/omarchy/plugins/rin.companion` |
+| `~/.config/omarchy/plugins/rin.meeting-mic` | `omarchy/.config/omarchy/plugins/rin.meeting-mic` |
+| `~/.config/pipewire/pipewire.conf.d/rin-meeting-mic.conf` | `omarchy/.config/pipewire/pipewire.conf.d/rin-meeting-mic.conf` |
 
-Details: [workspaces-widget.md](./workspaces-widget.md), [rin-companion.md](./rin-companion.md). Hinweis: `~/.config/omarchy/shell.json` ist **kein** Symlink und nicht im Repo.
+Details: [workspaces-widget.md](./workspaces-widget.md), [rin-companion.md](./rin-companion.md), [rin-meeting-mic.md](./rin-meeting-mic.md). Hinweis: `~/.config/omarchy/shell.json` ist **kein** Symlink und nicht im Repo.
 
 ## Agent-Skills (`~/dotfiles/agents/`)
 

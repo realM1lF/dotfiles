@@ -80,3 +80,19 @@ o.bind("SUPER + F8", "Home monitor layout",
 hl.unbind("SUPER + SHIFT + A")
 o.bind("SUPER + SHIFT + A", "Companion",
   os.getenv("HOME") .. "/.config/omarchy/plugins/rin.companion/toggle.sh")
+
+-- Meeting Mic (DeepFilterNet virtual mic for Meet/Teams).
+o.bind("SUPER + SHIFT + V", "Meeting Mic",
+  os.getenv("HOME") .. "/.config/omarchy/plugins/rin.meeting-mic/lib/toggle.sh")
+
+-- Voxtype dictation (Keychron K4 Mac: Fn+F9 is XF86AudioNext, not F9 — Hypr F9 bind never fires).
+if o.cmd_present("voxtype") then
+  o.bind("SUPER + CTRL + SPACE", "Start dictation (push-to-talk)",
+    "voxtype record start")
+  o.bind("SUPER + CTRL + SPACE", "Stop dictation (push-to-talk)",
+    "voxtype record stop", { release = true })
+end
+
+-- Placetel phone widget (bar popup).
+o.bind("SUPER + SHIFT + R", "Placetel",
+  "omarchy-shell shell toggle dome.placetel '{}'")

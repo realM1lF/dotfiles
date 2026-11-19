@@ -57,10 +57,10 @@ foot --app-id=rin-companion --title=rin-companion -D ~/.local/share/rin-companio
 `run.sh`:
 
 ```bash
-agent --workspace ~/.local/share/rin-companion --add-dir "$HOME" --trust --mode ask --resume "$(cat chat-id)"
+agent --workspace ~/.local/share/rin-companion --add-dir "$HOME" --trust --mode ask --model composer-2.5 --resume "$(cat chat-id)"
 ```
 
-Start immer `--mode ask` (nur lesen). Für Edits in der TUI auf Agent wechseln.
+Start immer `--mode ask` (nur lesen) und `--model composer-2.5`. Für Edits in der TUI auf Agent wechseln.
 
 Fenster zu (kill) beendet nur den TUI-Prozess. Chat-ID bleibt. Nächster Start = derselbe Chat. Links-Toggle hide lässt den Prozess leben. Ohne `--resume` war jeder Spawn ein neuer Chat → wirkte inkonsistent.
 

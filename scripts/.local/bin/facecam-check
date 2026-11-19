@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# Elgato Facecam diagnostic + quick validation
+# USB 0fd9:0078, V4L2 separate from Integrated Camera
+
+set -euo pipefail
+
+VENDOR="0fd9"
+PRODUCT="0078"
+DOCK_VENDOR="17ef"
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m'
+
+ok() { printf '%b✓ %s%b\n' "$GREEN" "$1" "$NC"; }
+warn() { printf '%b! %s%b\n' "$YELLOW" "$1" "$NC"; }
+fail() { printf '%b✗ %s%b\n' "$RED" "$1" "$NC"; }
+
+usb_present() {
+  if command -v lsusb >/dev/null 2>&1; then
+    lsusb -d "${VENDOR}:${PRODUCT}" 2>/dev/null | grep -q .
+    return
+  fi
+
+  for d in /sys/bus/usb/devices/*; do
+    [[ -f "$d/idVendor" && -f "$d/idProduct" ]] || continue
+    [[ "$(cat "$d/idVendor")" == "$VENDOR" && "$(cat "$d/idProduct")" == "$PRODUCT" ]] && return 0
+  done
+  return 1
+}
+
+dock_present() {
+  if command -v lsusb >/dev/null 2>&1; then
+    lsusb -d "${DOCK_VENDOR}:" 2>/dev/null | grep -qi dock && return 0
+  fi
+
+  for d in /sys/bus/usb/devices/*; do
+    [[ -f "$d/idVendor" ]] || continue
+    [[ "$(cat "$d/idVendor")" != "$DOCK_VENDOR" ]] && continue
+    local product
+    product="$(cat "$d/product" 2>/dev/null || true)"
+    if [[ "$product" == *Dock* ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+facecam_video_node() {
+  v4l2-ctl --list-devices 2>/dev/null | awk '
+    /^Elgato Facecam/ { show=1; next }
+    show && /^[[:space:]]/ { gsub(/^[[:space:]]+/, ""); print; exit }
+    show && /^[^[:space:]]/ { show=0 }
+  '
+}
+
+issues=0
+
+echo "=== Elgato Facecam Check ==="
+echo
+
+if usb_present; then
+  if command -v lsusb >/dev/null 2>&1; then
+    ok "USB: $(lsusb -d "${VENDOR}:${PRODUCT}")"
+  else
+    ok "USB: Elgato Facecam (${VENDOR}:${PRODUCT}) erkannt"
+  fi
+else
+  fail "USB: Facecam (${VENDOR}:${PRODUCT}) nicht am Bus"
+  issues=$((issues + 1))
+  if dock_present; then
+    warn "ThinkPad USB-C Dock erkannt. Facecam NICHT am Dock anschliessen."
+    warn "Direkt an freien Laptop-USB-C einstecken, dann Skript erneut starten."
+  else
+    warn "Kamera aus/ein, anderen Port oder Kabel testen."
+  fi
+fi
+
+if dock_present; then
+  warn "USB-C Dock aktiv. Facecam immer direkt am Laptop betreiben."
+fi
+
+node="$(facecam_video_node || true)"
+if [[ -n "$node" ]]; then
+  ok "V4L2: $node"
+  if [[ ! -r "$node" ]]; then
+    fail "Berechtigung: $node nicht lesbar"
+    issues=$((issues + 1))
+    warn "sudo usermod -aG video $USER, danach komplett neu einloggen"
+  fi
+elif usb_present; then
+  fail "V4L2: Facecam am USB, aber kein /dev/video* Knoten"
+  issues=$((issues + 1))
+  warn "journalctl -kf beim Einstecken pruefen (UVC-Fehler?)"
+else
+  warn "V4L2: Facecam-Gerät nicht gelistet (erwartet wenn USB fehlt)"
+fi
+
+if groups "$USER" | grep -qw video; then
+  ok "Gruppe video: Mitglied"
+else
+  warn "Gruppe video: nicht Mitglied (udev-ACL kann trotzdem reichen)"
+  warn "Empfohlen: sudo usermod -aG video $USER && komplett neu einloggen"
+fi
+
+if [[ -f /etc/udev/rules.d/99-elgato-facecam.rules ]]; then
+  ok "udev: USB-Autosuspend fuer Facecam deaktiviert"
+else
+  warn "udev: 99-elgato-facecam.rules fehlt (Stabilitaet nach Reboot)"
+  warn "Fix: bash ~/dotfiles/system/install.sh"
+fi
+
+echo
+if [[ "$issues" -eq 0 && -n "$node" ]]; then
+  ok "Facecam bereit. OBS/Apps: V4L2 -> $node"
+  echo
+  echo "Formate: v4l2-ctl -d $node --list-formats-ext"
+  echo "Schnelltest: ffplay $node"
+  exit 0
+fi
+
+echo "=== Naechste Schritte ==="
+echo "1. Facecam direkt am Laptop einstecken (kein Dock/Hub)"
+echo "2. facecam-check erneut ausfuehren"
+echo "3. Falls USB ok aber kein Bild: journalctl -kf beim Ein-/Ausstecken"
+echo "4. System-Fix: bash ~/dotfiles/system/install.sh && neu einloggen"
+exit 1

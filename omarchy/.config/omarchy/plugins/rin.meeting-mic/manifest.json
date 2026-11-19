@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "rin.meeting-mic",
+  "name": "Meeting Mic",
+  "version": "0.1.0",
+  "author": "rin",
+  "description": "DeepFilterNet meeting microphone: toggle filtered virtual mic for Meet and Teams",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Meeting Mic",
+    "description": "AI noise filter toggle for video calls",
+    "category": "Audio",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
