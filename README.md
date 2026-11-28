@@ -36,7 +36,7 @@ This repository contains the following stow packages:
 - **ssh** - SSH configuration
 - **opendeck** - OpenDeck configuration
 - **kanshi** - Kanshi configuration (currently not in use)
-- **scripts** - User scripts in `~/.local/bin/` (e.g. fingerprint toggle)
+- **scripts** - User scripts in `~/.local/bin/` (fingerprint toggle, facecam-check, `orca-gui`) and `~/.local/share/applications/orca-ide.desktop` (Orca X11 launcher)
 
 ### `_old/` — Omarchy 3 leftovers (do NOT stow)
 

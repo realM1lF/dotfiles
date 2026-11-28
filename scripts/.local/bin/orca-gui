@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Durable Orca launcher: keeps AMD/Wayland GPU-crash workaround across AppImage updates.
+# Desktop entry and CLI should call this, not Orca.AppImage directly.
+set -euo pipefail
+APPIMAGE="${ORCA_APPIMAGE:-$HOME/Applications/Orca.AppImage}"
+if [[ ! -x "$APPIMAGE" ]]; then
+  echo "orca-gui: AppImage not found or not executable: $APPIMAGE" >&2
+  exit 127
+fi
+export APPIMAGE_EXTRACT_AND_RUN=1
+export ELECTRON_OZONE_PLATFORM_HINT=x11
+exec "$APPIMAGE" --ozone-platform=x11 "$@"

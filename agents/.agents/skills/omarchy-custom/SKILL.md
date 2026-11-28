@@ -31,6 +31,7 @@ Jedes Thema hat eine eigene Datei im selben Verzeichnis:
 | [elgato-facecam.md](./elgato-facecam.md) | Elgato Facecam: USB `0fd9:0078`, V4L2 `/dev/video4`+, Troubleshooting (Dock vermeiden) |
 | [window-focus.md](./window-focus.md) | `focus_on_activate = false`: kein automatischer Fokus-Wechsel bei App-Aktivierung |
 | [tolaria.md](./tolaria.md) | Tolaria Wiki/PKM: AppImage unter `~/Applications/`, XDG-Launcher + Icons |
+| [orca-x11.md](./orca-x11.md) | Orca AppImage: `orca-gui` + Desktop via `~/dotfiles/scripts` (X11 gegen GPU/Renderer-SIGKILL) |
 | [grok-bot.md](./grok-bot.md) | Grok Bot (xAI): AUR-Paket `grok-bot-bin`, Update-Prozess, Pfade |
 
 ## Archiv (`old/`)
@@ -40,6 +41,16 @@ Alte Dokumentation aus der Omarchy-3-Ära (Waybar, alte Themes, Keyboard-Hacks, 
 ## Grundregel
 
 Wenn eine Datei in `~/.config/` ein Symlink zu `~/dotfiles/` ist, **muss die bearbeitete Quelle** in `~/dotfiles/` liegen, sonst geht der Link kaputt oder die Änderung wird nicht persistiert.
+
+## Dotfiles: immer versionieren
+
+`~/dotfiles/` ist die Source of Truth für Custom-Einstellungen. Agents dürfen und sollen dort **ohne Extra-Rückfrage**:
+
+- direkt auf dem Default-Branch arbeiten (**`master`**, kein Feature-Branch nötig)
+- alle offenen Dotfiles-Änderungen **committen**
+- danach **pushen** (`git push` zu `origin`)
+
+Zweck: Customizations sofort versionieren, nicht lokal liegen lassen. Details: [dotfiles.md](./dotfiles.md).
 
 ## Erweitern
 

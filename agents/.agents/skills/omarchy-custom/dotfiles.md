@@ -2,6 +2,16 @@
 
 Das `~/dotfiles/`-Repo ist die Quelle für diverse Konfigurationen in `~/` (GNU Stow). Änderungen an diesen Dateien **müssen** im `dotfiles/`-Repo erfolgen, da die Ziele nur Symlinks sind.
 
+## Agent-Policy (Commit & Push)
+
+Dotfiles sind dafür da, Custom-Einstellungen **sofort** zu versionieren. Agents dürfen und sollen ohne Extra-Frage:
+
+1. direkt auf **`master`** (Default-Branch) arbeiten — keine Feature-Branches nötig
+2. offene Änderungen im Repo **committen**
+3. anschließend **pushen** (`git push origin master`)
+
+Nicht warten, bis der User „commit“ sagt — nach abgeschlossenen Dotfiles-Edits gehört Commit+Push dazu.
+
 ## Hyprland (`~/dotfiles/hyprland/.config/hypr/`) — Omarchy 4, Lua-Format
 
 | Symlink in `~/.config/hypr/` | Ziel in `~/dotfiles/` |
@@ -45,6 +55,17 @@ Details: [workspaces-widget.md](./workspaces-widget.md), [rin-companion.md](./ri
 | Symlink | Ziel in `~/dotfiles/` |
 |---------|----------------------|
 | `~/.agents/skills/omarchy-custom` | `agents/.agents/skills/omarchy-custom` |
+
+## Scripts / lokale Launcher (`~/dotfiles/scripts/`)
+
+| Symlink | Ziel in `~/dotfiles/` |
+|---------|----------------------|
+| `~/.local/bin/facecam-check` | `scripts/.local/bin/facecam-check` |
+| `~/.local/bin/omarchy-toggle-fingerprint` | `scripts/.local/bin/omarchy-toggle-fingerprint` |
+| `~/.local/bin/orca-gui` | `scripts/.local/bin/orca-gui` |
+| `~/.local/share/applications/orca-ide.desktop` | `scripts/.local/share/applications/orca-ide.desktop` |
+
+Orca-X11-Workaround: [orca-x11.md](./orca-x11.md).
 
 ## Nicht installiert / Referenz
 
